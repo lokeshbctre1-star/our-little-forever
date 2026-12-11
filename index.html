@@ -22,6 +22,11 @@ button:hover{transform:translateY(-2px)}.hint{font:12px Arial;color:#977da8}.err
 .photo img{width:100%;height:100%;min-height:150px;object-fit:cover}.tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}.tools label{font:13px Arial;color:#77588c;padding:10px;border:1px solid #e4d1ed;border-radius:12px;background:#fff}
 footer{text-align:center;padding:40px 20px;color:#8c6aa1}
 @media(max-width:480px){.panel{padding:28px 20px}.section{padding:22px 16px}.gallery{grid-template-columns:1fr 1fr}.photo{min-height:125px}}
+
+.quote-card{margin:20px auto;padding:24px 16px;border:1px solid #ead8f2;border-radius:22px;background:linear-gradient(145deg,#fffafd,#f8efff);box-shadow:0 8px 24px #80579b12}
+.love-quotes h2{line-height:1.35}
+#quoteText{min-height:110px;display:grid;place-items:center}
+
 </style>
 </head>
 <body>
@@ -71,6 +76,19 @@ footer{text-align:center;padding:40px 20px;color:#8c6aa1}
     <div class="heart">∞</div>
     <h2>Always yours, Lokesh ❤️</h2>
   </section>
+
+  <section class="section love-quotes" id="love-quotes">
+    <div class="heart">💌</div>
+    <p style="letter-spacing:3px;font:11px Arial;text-transform:uppercase">A little more from my heart</p>
+    <h2>Words I wish I could tell you every day 🌷</h2>
+    <div class="quote-card">
+      <p class="quote" id="quoteText">“In a world full of passing moments, you are the one I want in every chapter.”</p>
+      <p id="quoteNumber" style="color:#9a79ad;font:12px Arial">1 / 5</p>
+    </div>
+    <button type="button" onclick="nextLoveQuote()">One more love note 💜</button>
+    <p style="margin-top:22px;font-style:italic">No matter how many pages our story has, my favourite part will always be you.</p>
+  </section>
+
   <footer>Made with all my love, just for Thamini. 💜<br><small>OUR LITTLE FOREVER • L + T</small></footer>
 </main>
 <script>
@@ -91,6 +109,21 @@ document.getElementById('photoFiles').addEventListener('change',e=>{
  const g=document.getElementById('gallery');g.innerHTML='';
  [...e.target.files].forEach(file=>{const box=document.createElement('div');box.className='photo';const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Our memory';box.appendChild(img);g.appendChild(box);});
 });
+
+const loveQuotes = [
+  "“In a world full of passing moments, you are the one I want in every chapter.”",
+  "“I don't need a perfect love story. I just want a real one, with you beside me.”",
+  "“Even on the busiest days, one thought of you makes my heart feel at home.”",
+  "“If I could relive a thousand moments, I would still look for you in every one.”",
+  "“My favourite place is not a place at all. It's wherever you are, Thamini.”"
+];
+let loveQuoteIndex = 0;
+function nextLoveQuote(){
+  loveQuoteIndex = (loveQuoteIndex + 1) % loveQuotes.length;
+  document.getElementById('quoteText').textContent = loveQuotes[loveQuoteIndex];
+  document.getElementById('quoteNumber').textContent = (loveQuoteIndex + 1) + ' / ' + loveQuotes.length;
+}
+
 </script>
 </body>
 </html>
