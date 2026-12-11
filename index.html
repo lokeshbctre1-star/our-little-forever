@@ -6,27 +6,41 @@
 <title>Our Little Forever 💜</title>
 <style>
 :root{--ink:#492b61;--pink:#ffb8d1;--purple:#9c72d6;--cream:#fff8fc}
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(145deg,#fff0f7,#f1e8ff 55%,#ffe6f0);min-height:100vh}
-button,input{font:inherit}.screen{min-height:100vh;display:grid;place-items:center;padding:24px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(145deg,#fff0f7,#f1e8ff 55%,#ffe6f0);min-height:100vh}
+button,input{font:inherit}
+.screen{min-height:100vh;display:grid;place-items:center;padding:24px}
 .panel{width:min(100%,520px);padding:34px 26px;border:1px solid #ffffffb8;border-radius:28px;background:#ffffffb8;box-shadow:0 18px 60px #80579b26;text-align:center;backdrop-filter:blur(12px)}
-.heart{font-size:40px;animation:beat 1.5s infinite}@keyframes beat{50%{transform:scale(1.16)}}
-h1{font-size:clamp(2rem,8vw,3.2rem);margin:12px 0;color:#754c9d}p{line-height:1.7}
+.heart{font-size:40px;animation:beat 1.5s infinite}
+@keyframes beat{50%{transform:scale(1.16)}}
+h1{font-size:clamp(2rem,8vw,3.2rem);margin:12px 0;color:#754c9d}
+p{line-height:1.7}
 input[type=password]{width:100%;padding:15px;border:1px solid #d9c3e8;border-radius:14px;background:#fff;margin:12px 0;text-align:center;letter-spacing:3px}
 button{border:0;border-radius:999px;padding:13px 24px;background:linear-gradient(100deg,#b17be0,#ff9fbe);color:white;cursor:pointer;box-shadow:0 8px 20px #a36fc533}
-button:hover{transform:translateY(-2px)}.hint{font:12px Arial;color:#977da8}.error{color:#c34b77;min-height:20px}
-#love{display:none}.hero{padding:65px 22px 45px;text-align:center}.hero h1{margin:8px auto;max-width:850px}.sub{font-style:italic;font-size:1.15rem}
+button:hover{transform:translateY(-2px)}
+.hint{font:12px Arial;color:#977da8}
+.error{color:#c34b77;min-height:20px}
+#love{display:none}
+.hero{padding:65px 22px 45px;text-align:center}
+.hero h1{margin:8px auto;max-width:850px}
+.sub{font-style:italic;font-size:1.15rem}
 .section{width:min(100% - 32px,850px);margin:22px auto;padding:28px;border-radius:24px;background:#ffffffad;box-shadow:0 10px 35px #80579b16;text-align:center}
-.section h2{color:#875cae;font-size:1.7rem}.quote{font-size:1.25rem;line-height:1.9}
+.section h2{color:#875cae;font-size:1.7rem}
+.quote{font-size:1.25rem;line-height:1.9}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
 .photo{min-height:150px;border:1px dashed #c5a5dc;border-radius:18px;display:grid;place-items:center;overflow:hidden;background:#fff7fc;color:#9a79ad}
-.photo img{width:100%;height:100%;min-height:150px;object-fit:cover}.tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}.tools label{font:13px Arial;color:#77588c;padding:10px;border:1px solid #e4d1ed;border-radius:12px;background:#fff}
+.photo img{width:100%;height:100%;min-height:150px;object-fit:cover}
+.tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.tools label{font:13px Arial;color:#77588c;padding:10px;border:1px solid #e4d1ed;border-radius:12px;background:#fff}
 footer{text-align:center;padding:40px 20px;color:#8c6aa1}
 @media(max-width:480px){.panel{padding:28px 20px}.section{padding:22px 16px}.gallery{grid-template-columns:1fr 1fr}.photo{min-height:125px}}
-
-.quote-card{margin:20px auto;padding:24px 16px;border:1px solid #ead8f2;border-radius:22px;background:linear-gradient(145deg,#fffafd,#f8efff);box-shadow:0 8px 24px #80579b12}
-.love-quotes h2{line-height:1.35}
-#quoteText{min-height:110px;display:grid;place-items:center}
-
+.page-two{display:none;min-height:75vh;padding:38px 16px 60px}
+.quote-card{margin:20px auto;padding:30px 18px;border:1px solid #ead8f2;border-radius:24px;background:linear-gradient(145deg,#fffafd,#f8efff);box-shadow:0 8px 24px #80579b12}
+.quote-card .quote{font-size:clamp(1.2rem,5vw,1.65rem);min-height:150px;display:grid;place-items:center}
+.page-kicker{letter-spacing:3px;font:11px Arial;text-transform:uppercase;color:#9a79ad}
+.page-two h2{color:#875cae;line-height:1.35}
+.page-nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:26px 0}
+.back-btn{background:#eee1f5;color:#704a88}
 </style>
 </head>
 <body>
@@ -43,53 +57,65 @@ footer{text-align:center;padding:40px 20px;color:#8c6aa1}
   </div>
 </div>
 <main id="love">
-  <header class="hero">
-    <div class="heart">💗</div>
-    <p style="letter-spacing:4px;font:12px Arial">A STORY WRITTEN IN LITTLE MOMENTS</p>
-    <h1>OUR LITTLE FOREVER</h1>
-    <div class="sub">The Story of Lokesh &amp; Thamini ❤</div>
-    <p>For the girl who makes ordinary days feel magical.</p>
-    <button onclick="toggleMusic()" id="musicBtn">Play our melody ♫</button>
-    <audio id="music" loop></audio>
-    <div class="tools">
-      <label>♪ Add our song <input type="file" accept="audio/*" id="audioFile" hidden></label>
-      <label>♡ Add our photos <input type="file" accept="image/*" id="photoFiles" multiple hidden></label>
-    </div>
-  </header>
-  <section class="section">
-    <h2>To my favourite person 🌷</h2>
-    <p class="quote">“If I could choose one place to be, it would always be right beside you. Not just for the big moments, but for every silly laugh, every little conversation, and every quiet minute.”</p>
-    <p>Thamini, you are my favourite notification, my safest smile, and my sweetest thought. 💜</p>
-  </section>
-  <section class="section">
-    <h2>Our little memories ✨</h2>
-    <p>Every photo holds a moment. Every moment holds a piece of us.</p>
-    <div class="gallery" id="gallery">
-      <div class="photo">📷<br>Our first memory</div><div class="photo">🌸<br>Your beautiful smile</div>
-      <div class="photo">💞<br>Our favourite day</div><div class="photo">🌙<br>A moment to remember</div>
-    </div>
-  </section>
-  <section class="section">
-    <h2>My promise to you 💍</h2>
-    <p class="quote">I may not make every day perfect, but I promise to keep choosing you, keep making you smile, and keep finding new reasons to fall for you.</p>
-    <p>One story. Two hearts. A thousand memories. And still… so much more to come.</p>
-    <div class="heart">∞</div>
-    <h2>Always yours, Lokesh ❤️</h2>
-  </section>
+  <div id="mainPage">
+    <header class="hero">
+      <div class="heart">💗</div>
+      <p style="letter-spacing:4px;font:12px Arial">A STORY WRITTEN IN LITTLE MOMENTS</p>
+      <h1>OUR LITTLE FOREVER</h1>
+      <div class="sub">The Story of Lokesh &amp; Thamini ❤</div>
+      <p>For the girl who makes ordinary days feel magical.</p>
+      <button onclick="toggleMusic()" id="musicBtn">Play our melody ♫</button>
+      <audio id="music" loop></audio>
+      <div class="tools">
+        <label>♪ Add our song <input type="file" accept="audio/*" id="audioFile" hidden></label>
+        <label>♡ Add our photos <input type="file" accept="image/*" id="photoFiles" multiple hidden></label>
+      </div>
+    </header>
+    <section class="section">
+      <h2>To my favourite person 🌷</h2>
+      <p class="quote">“If I could choose one place to be, it would always be right beside you. Not just for the big moments, but for every silly laugh, every little conversation, and every quiet minute.”</p>
+      <p>Thamini, you are my favourite notification, my safest smile, and my sweetest thought. 💜</p>
+    </section>
+    <section class="section">
+      <h2>Our little memories ✨</h2>
+      <p>Every photo holds a moment. Every moment holds a piece of us.</p>
+      <div class="gallery" id="gallery">
+        <div class="photo">📷<br>Our first memory</div><div class="photo">🌸<br>Your beautiful smile</div>
+        <div class="photo">💞<br>Our favourite day</div><div class="photo">🌙<br>A moment to remember</div>
+      </div>
+    </section>
+    <section class="section">
+      <h2>My promise to you 💍</h2>
+      <p class="quote">I may not make every day perfect, but I promise to keep choosing you, keep making you smile, and keep finding new reasons to fall for you.</p>
+      <p>One story. Two hearts. A thousand memories. And still… so much more to come.</p>
+      <div class="heart">∞</div>
+      <h2>Always yours, Lokesh ❤️</h2>
+      <div class="page-nav">
+        <button type="button" onclick="openQuotesPage()">Next page · Love quotes 💜</button>
+      </div>
+    </section>
+    <footer>Made with all my love, just for Thamini. 💜<br><small>OUR LITTLE FOREVER • L + T</small></footer>
+  </div>
 
-  <section class="section love-quotes" id="love-quotes">
-    <div class="heart">💌</div>
-    <p style="letter-spacing:3px;font:11px Arial;text-transform:uppercase">A little more from my heart</p>
-    <h2>Words I wish I could tell you every day 🌷</h2>
-    <div class="quote-card">
-      <p class="quote" id="quoteText">“In a world full of passing moments, you are the one I want in every chapter.”</p>
-      <p id="quoteNumber" style="color:#9a79ad;font:12px Arial">1 / 5</p>
+  <section class="page-two" id="quotesPage">
+    <div class="section">
+      <div class="heart">💌</div>
+      <p class="page-kicker">A little more from my heart</p>
+      <h2>Words I wish I could tell you every day 🌷</h2>
+      <div class="quote-card">
+        <p class="quote" id="quoteText">“In a world full of passing moments, you are the one I want in every chapter.”</p>
+        <p id="quoteNumber" style="color:#9a79ad;font:12px Arial">1 / 5</p>
+      </div>
+      <button type="button" onclick="nextLoveQuote()">One more love note 💜</button>
+      <p style="margin-top:24px;font-style:italic">No matter how many pages our story has, my favourite part will always be you.</p>
+      <div class="heart">∞</div>
+      <h2>Always and forever, Thamini ❤️</h2>
+      <div class="page-nav">
+        <button type="button" class="back-btn" onclick="backToMain()">← Back to our story</button>
+      </div>
     </div>
-    <button type="button" onclick="nextLoveQuote()">One more love note 💜</button>
-    <p style="margin-top:22px;font-style:italic">No matter how many pages our story has, my favourite part will always be you.</p>
+    <footer>Made with all my love, just for Thamini. 💜<br><small>OUR LITTLE FOREVER • L + T</small></footer>
   </section>
-
-  <footer>Made with all my love, just for Thamini. 💜<br><small>OUR LITTLE FOREVER • L + T</small></footer>
 </main>
 <script>
 function unlock(){
@@ -109,21 +135,29 @@ document.getElementById('photoFiles').addEventListener('change',e=>{
  const g=document.getElementById('gallery');g.innerHTML='';
  [...e.target.files].forEach(file=>{const box=document.createElement('div');box.className='photo';const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Our memory';box.appendChild(img);g.appendChild(box);});
 });
-
-const loveQuotes = [
-  "“In a world full of passing moments, you are the one I want in every chapter.”",
-  "“I don't need a perfect love story. I just want a real one, with you beside me.”",
-  "“Even on the busiest days, one thought of you makes my heart feel at home.”",
-  "“If I could relive a thousand moments, I would still look for you in every one.”",
-  "“My favourite place is not a place at all. It's wherever you are, Thamini.”"
+const loveQuotes=[
+ "“In a world full of passing moments, you are the one I want in every chapter.”",
+ "“I don't need a perfect love story. I just want a real one, with you beside me.”",
+ "“Even on the busiest days, one thought of you makes my heart feel at home.”",
+ "“If I could relive a thousand moments, I would still look for you in every one.”",
+ "“My favourite place is not a place at all. It's wherever you are, Thamini.”"
 ];
-let loveQuoteIndex = 0;
+let loveQuoteIndex=0;
 function nextLoveQuote(){
-  loveQuoteIndex = (loveQuoteIndex + 1) % loveQuotes.length;
-  document.getElementById('quoteText').textContent = loveQuotes[loveQuoteIndex];
-  document.getElementById('quoteNumber').textContent = (loveQuoteIndex + 1) + ' / ' + loveQuotes.length;
+ loveQuoteIndex=(loveQuoteIndex+1)%loveQuotes.length;
+ document.getElementById('quoteText').textContent=loveQuotes[loveQuoteIndex];
+ document.getElementById('quoteNumber').textContent=(loveQuoteIndex+1)+' / '+loveQuotes.length;
 }
-
+function openQuotesPage(){
+ document.getElementById('mainPage').style.display='none';
+ document.getElementById('quotesPage').style.display='block';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function backToMain(){
+ document.getElementById('quotesPage').style.display='none';
+ document.getElementById('mainPage').style.display='block';
+ window.scrollTo({top:document.getElementById('mainPage').scrollHeight,behavior:'smooth'});
+}
 </script>
 </body>
 </html>
