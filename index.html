@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Forever 💜</title>
+<style>
+:root{--ink:#492b61;--pink:#ffb8d1;--purple:#9c72d6;--cream:#fff8fc}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(145deg,#fff0f7,#f1e8ff 55%,#ffe6f0);min-height:100vh}
+button,input{font:inherit}.screen{min-height:100vh;display:grid;place-items:center;padding:24px}
+.panel{width:min(100%,520px);padding:34px 26px;border:1px solid #ffffffb8;border-radius:28px;background:#ffffffb8;box-shadow:0 18px 60px #80579b26;text-align:center;backdrop-filter:blur(12px)}
+.heart{font-size:40px;animation:beat 1.5s infinite}@keyframes beat{50%{transform:scale(1.16)}}
+h1{font-size:clamp(2rem,8vw,3.2rem);margin:12px 0;color:#754c9d}p{line-height:1.7}
+input[type=password]{width:100%;padding:15px;border:1px solid #d9c3e8;border-radius:14px;background:#fff;margin:12px 0;text-align:center;letter-spacing:3px}
+button{border:0;border-radius:999px;padding:13px 24px;background:linear-gradient(100deg,#b17be0,#ff9fbe);color:white;cursor:pointer;box-shadow:0 8px 20px #a36fc533}
+button:hover{transform:translateY(-2px)}.hint{font:12px Arial;color:#977da8}.error{color:#c34b77;min-height:20px}
+#love{display:none}.hero{padding:65px 22px 45px;text-align:center}.hero h1{margin:8px auto;max-width:850px}.sub{font-style:italic;font-size:1.15rem}
+.section{width:min(100% - 32px,850px);margin:22px auto;padding:28px;border-radius:24px;background:#ffffffad;box-shadow:0 10px 35px #80579b16;text-align:center}
+.section h2{color:#875cae;font-size:1.7rem}.quote{font-size:1.25rem;line-height:1.9}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.photo{min-height:150px;border:1px dashed #c5a5dc;border-radius:18px;display:grid;place-items:center;overflow:hidden;background:#fff7fc;color:#9a79ad}
+.photo img{width:100%;height:100%;min-height:150px;object-fit:cover}.tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}.tools label{font:13px Arial;color:#77588c;padding:10px;border:1px solid #e4d1ed;border-radius:12px;background:#fff}
+footer{text-align:center;padding:40px 20px;color:#8c6aa1}
+@media(max-width:480px){.panel{padding:28px 20px}.section{padding:22px 16px}.gallery{grid-template-columns:1fr 1fr}.photo{min-height:125px}}
+</style>
+</head>
+<body>
+<div class="screen" id="gate">
+  <div class="panel">
+    <div class="heart">💜</div>
+    <p style="letter-spacing:3px;font:11px Arial;text-transform:uppercase">A little place made just for you</p>
+    <h1>Hey, Thamini!</h1>
+    <p>Some doors open with a key… this one opens with our little secret. ✨</p>
+    <input id="pass" type="password" placeholder="Enter our secret password" autocomplete="off">
+    <button onclick="unlock()">Open my heart 💌</button>
+    <div class="error" id="error"></div>
+    <div class="hint">A tiny surprise is waiting inside…</div>
+  </div>
+</div>
+<main id="love">
+  <header class="hero">
+    <div class="heart">💗</div>
+    <p style="letter-spacing:4px;font:12px Arial">A STORY WRITTEN IN LITTLE MOMENTS</p>
+    <h1>OUR LITTLE FOREVER</h1>
+    <div class="sub">The Story of Lokesh &amp; Thamini ❤</div>
+    <p>For the girl who makes ordinary days feel magical.</p>
+    <button onclick="toggleMusic()" id="musicBtn">Play our melody ♫</button>
+    <audio id="music" loop></audio>
+    <div class="tools">
+      <label>♪ Add our song <input type="file" accept="audio/*" id="audioFile" hidden></label>
+      <label>♡ Add our photos <input type="file" accept="image/*" id="photoFiles" multiple hidden></label>
+    </div>
+  </header>
+  <section class="section">
+    <h2>To my favourite person 🌷</h2>
+    <p class="quote">“If I could choose one place to be, it would always be right beside you. Not just for the big moments, but for every silly laugh, every little conversation, and every quiet minute.”</p>
+    <p>Thamini, you are my favourite notification, my safest smile, and my sweetest thought. 💜</p>
+  </section>
+  <section class="section">
+    <h2>Our little memories ✨</h2>
+    <p>Every photo holds a moment. Every moment holds a piece of us.</p>
+    <div class="gallery" id="gallery">
+      <div class="photo">📷<br>Our first memory</div><div class="photo">🌸<br>Your beautiful smile</div>
+      <div class="photo">💞<br>Our favourite day</div><div class="photo">🌙<br>A moment to remember</div>
+    </div>
+  </section>
+  <section class="section">
+    <h2>My promise to you 💍</h2>
+    <p class="quote">I may not make every day perfect, but I promise to keep choosing you, keep making you smile, and keep finding new reasons to fall for you.</p>
+    <p>One story. Two hearts. A thousand memories. And still… so much more to come.</p>
+    <div class="heart">∞</div>
+    <h2>Always yours, Lokesh ❤️</h2>
+  </section>
+  <footer>Made with all my love, just for Thamini. 💜<br><small>OUR LITTLE FOREVER • L + T</small></footer>
+</main>
+<script>
+function unlock(){
+ const p=document.getElementById('pass').value.trim().toLowerCase();
+ if(p==='lokimini'){
+  document.getElementById('gate').style.display='none';
+  document.getElementById('love').style.display='block';
+  window.scrollTo(0,0);
+ }else{document.getElementById('error').textContent='Almost… try our special secret again 💗';}
+}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();unlock();}});
+document.getElementById('audioFile').addEventListener('change',e=>{
+ const f=e.target.files[0];if(f){const a=document.getElementById('music');a.src=URL.createObjectURL(f);a.play();document.getElementById('musicBtn').textContent='Pause our melody ♫';}
+});
+function toggleMusic(){const a=document.getElementById('music');if(!a.src){alert('First add your song using “Add our song” 💜');return;}if(a.paused){a.play();document.getElementById('musicBtn').textContent='Pause our melody ♫';}else{a.pause();document.getElementById('musicBtn').textContent='Play our melody ♫';}}
+document.getElementById('photoFiles').addEventListener('change',e=>{
+ const g=document.getElementById('gallery');g.innerHTML='';
+ [...e.target.files].forEach(file=>{const box=document.createElement('div');box.className='photo';const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Our memory';box.appendChild(img);g.appendChild(box);});
+});
+</script>
+</body>
+</html>
