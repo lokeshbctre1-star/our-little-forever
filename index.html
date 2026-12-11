@@ -31,6 +31,8 @@ button:hover{transform:translateY(-2px)}
 .photo{min-height:150px;border:1px dashed #c5a5dc;border-radius:18px;display:grid;place-items:center;overflow:hidden;background:#fff7fc;color:#9a79ad}
 .photo img{width:100%;height:100%;min-height:150px;object-fit:cover}
 .tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.youtube-wrap{display:none;max-width:560px;margin:18px auto 0;padding:10px;border-radius:18px;background:#fff7fc;box-shadow:0 8px 24px #8b5ca522}
+.youtube-wrap iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
 .tools label{font:13px Arial;color:#77588c;padding:10px;border:1px solid #e4d1ed;border-radius:12px;background:#fff}
 footer{text-align:center;padding:40px 20px;color:#8c6aa1}
 @media(max-width:480px){.panel{padding:28px 20px}.section{padding:22px 16px}.gallery{grid-template-columns:1fr 1fr}.photo{min-height:125px}}
@@ -64,7 +66,11 @@ footer{text-align:center;padding:40px 20px;color:#8c6aa1}
       <h1>OUR LITTLE FOREVER</h1>
       <div class="sub">The Story of Lokesh &amp; Thamini ❤</div>
       <p>For the girl who makes ordinary days feel magical.</p>
-      <button onclick="toggleMusic()" id="musicBtn">Play our melody ♫</button>
+      <button type="button" onclick="toggleYouTube()" id="musicBtn">Play our melody ♫</button>
+      <div class="youtube-wrap" id="youtubeWrap" aria-label="Our song player">
+        <iframe id="youtubePlayer" src="https://www.youtube-nocookie.com/embed/eG5Zx7qq2C4?rel=0&playsinline=1" title="Our song" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <p style="font-size:12px;margin:8px 0 0;color:#9a79ad">Press play here to listen without leaving our little website 💜</p>
+      </div>
       <audio id="music" loop></audio>
       <div class="tools">
         <label>♪ Add our song <input type="file" accept="audio/*" id="audioFile" hidden></label>
@@ -130,7 +136,7 @@ document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter
 document.getElementById('audioFile').addEventListener('change',e=>{
  const f=e.target.files[0];if(f){const a=document.getElementById('music');a.src=URL.createObjectURL(f);a.play();document.getElementById('musicBtn').textContent='Pause our melody ♫';}
 });
-function toggleMusic(){const a=document.getElementById('music');if(!a.src){alert('First add your song using “Add our song” 💜');return;}if(a.paused){a.play();document.getElementById('musicBtn').textContent='Pause our melody ♫';}else{a.pause();document.getElementById('musicBtn').textContent='Play our melody ♫';}}
+function toggleYouTube(){const wrap=document.getElementById('youtubeWrap');const open=wrap.style.display==='block';wrap.style.display=open?'none':'block';document.getElementById('musicBtn').textContent=open?'Play our melody ♫':'Our song player is ready ♫';}
 document.getElementById('photoFiles').addEventListener('change',e=>{
  const g=document.getElementById('gallery');g.innerHTML='';
  [...e.target.files].forEach(file=>{const box=document.createElement('div');box.className='photo';const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Our memory';box.appendChild(img);g.appendChild(box);});
