@@ -69,7 +69,8 @@ footer{text-align:center;padding:40px 20px;color:#8c6aa1}
       <button type="button" onclick="toggleYouTube()" id="musicBtn">Play our melody ♫</button>
       <div class="youtube-wrap" id="youtubeWrap" aria-label="Our song player">
         <iframe id="youtubePlayer" src="https://www.youtube-nocookie.com/embed/eG5Zx7qq2C4?rel=0&playsinline=1" title="Our song" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <p style="font-size:12px;margin:8px 0 0;color:#9a79ad">Press play here to listen without leaving our little website 💜</p>
+        <p style="font-size:12px;margin:8px 0 0;color:#9a79ad">Your song plays here inside our little website 💜</p>
+         <p style="font-size:12px;margin:6px 0 0"><a href="https://youtu.be/eG5Zx7qq2C4" target="_blank" rel="noopener" style="color:#875cae">If the player is unavailable, tap here to open the song</a></p>
       </div>
       <audio id="music" loop></audio>
       <div class="tools">
@@ -136,7 +137,21 @@ document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter
 document.getElementById('audioFile').addEventListener('change',e=>{
  const f=e.target.files[0];if(f){const a=document.getElementById('music');a.src=URL.createObjectURL(f);a.play();document.getElementById('musicBtn').textContent='Pause our melody ♫';}
 });
-function toggleYouTube(){const wrap=document.getElementById('youtubeWrap');const open=wrap.style.display==='block';wrap.style.display=open?'none':'block';document.getElementById('musicBtn').textContent=open?'Play our melody ♫':'Our song player is ready ♫';}
+function toggleYouTube(){
+ const wrap=document.getElementById('youtubeWrap');
+ const player=document.getElementById('youtubePlayer');
+ const open=wrap.style.display==='block';
+ if(open){
+   wrap.style.display='none';
+   player.src='about:blank';
+   document.getElementById('musicBtn').textContent='Play our melody ♫';
+ }else{
+   wrap.style.display='block';
+   player.src='https://www.youtube-nocookie.com/embed/eG5Zx7qq2C4?autoplay=1&playsinline=1&rel=0';
+   document.getElementById('musicBtn').textContent='Hide our song ♫';
+   wrap.scrollIntoView({behavior:'smooth',block:'center'});
+ }
+}
 document.getElementById('photoFiles').addEventListener('change',e=>{
  const g=document.getElementById('gallery');g.innerHTML='';
  [...e.target.files].forEach(file=>{const box=document.createElement('div');box.className='photo';const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Our memory';box.appendChild(img);g.appendChild(box);});
